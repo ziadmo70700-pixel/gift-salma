@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>هدية سلمى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Markazi+Text:wght@500;700&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="ambient" id="ambient" aria-hidden="true"></div>
+
+<!-- ===== شاشة تسجيل الدخول ===== -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-emoji">🔒</div>
+    <h1 class="login-title">الهدية دي ليكي بس</h1>
+    <p class="login-sub">اكتبي كلمة السر عشان تفتحيها</p>
+    <div class="login-row">
+      <input type="password" id="passwordInput" class="login-input" placeholder="كلمة السر" autocomplete="off">
+      <button id="loginBtn" class="login-btn" aria-label="دخول">➤</button>
+    </div>
+    <p id="loginError" class="login-error"></p>
+  </div>
+</div>
+
+<main class="card" id="giftCard">
+
+  <header class="topbar">
+    <span class="stage-pill">المرحلة <span id="stageNum">1</span> / 6</span>
+    <span class="gift-pill">🎁 هدية</span>
+  </header>
+  <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+  <div class="viewport">
+
+    <!-- ===== STAGE 1: التاريخ + الصوت ===== -->
+    <section class="stage active" data-stage="1">
+      <p class="eyebrow">يوم ولادتك</p>
+      <h2 class="big-date">10 / 08</h2>
+      <p class="stage-text">
+        زي النهاردة اتولدت أحلى وأجمل صاحبة عرفتها طول عمري.
+        كل سنة وانتِ طيبة يا سلمى، ودايمًا منوّرة الدنيا بضحكتك.
+      </p>
+
+      <div class="audio-player">
+        <button class="play-btn" id="playBtn" aria-label="تشغيل">▶</button>
+        <div class="audio-body">
+          <span class="audio-title">🎧 اسمعي يا قلبي</span>
+          <div class="audio-track" id="audioTrack">
+            <div class="audio-progress" id="audioProgress"></div>
+          </div>
+          <span class="audio-time" id="audioTime">00:00 / 00:00</span>
+        </div>
+      </div>
+      <audio id="audioEl" preload="metadata">
+        <source src="audio/song.mp3" type="audio/mpeg">
+      </audio>
+      </section>
+
+    <!-- ===== STAGE 2: كارت تهنئة ===== -->
+    <section class="stage" data-stage="2">
+      <p class="eyebrow">تهنئة</p>
+      <h2 class="stage-title">كل سنة وانتِ طيبة</h2>
+      <div class="wish-note">
+        <div class="wish-note-mark">❝</div>
+        <p>كل سنة وانتِ أحلى هدية دخلت حياتي، مش بس في يوم ميلادك.</p>
+        <p>يارب كل سنة تفرحي أكتر، وتضحكي أكتر، وتحسي إنك محبوبة أد ما إنتِ فعلاً.</p>
+        <p>معاكِ حتى الأيام العادية بتبقى حاجة تانية خالص.</p>
+        <p>بحبك يا أجمل حاجة حصلتلي 🤍</p>
+      </div>
+    </section>
+
+    <!-- ===== STAGE 3: ألبوم الصور ===== -->
+    <section class="stage" data-stage="3">
+      <p class="eyebrow">ألبومنا</p>
+      <h2 class="stage-title">شوية من ذكرياتنا</h2>
+
+      <div class="carousel">
+        <button class="car-arrow left" id="prevPhoto" aria-label="السابقة">‹</button>
+        <div class="car-track" id="carTrack">
+          <figure class="car-slide"><img src="photos/1.jpg" alt="ذكرى ١" onerror="this.parentElement.classList.add('img-missing')"></figure>
+          <figure class="car-slide"><img src="photos/2.jpg" alt="ذكرى ٢" onerror="this.parentElement.classList.add('img-missing')"></figure>
+          <figure class="car-slide"><img src="photos/3.jpg" alt="ذكرى ٣" onerror="this.parentElement.classList.add('img-missing')"></figure>
+          <figure class="car-slide"><img src="photos/4.jpg" alt="ذكرى ٤" onerror="this.parentElement.classList.add('img-missing')"></figure>
+        </div>
+        <button class="car-arrow right" id="nextPhoto" aria-label="التالية">›</button>
+      </div>
+      <div class="dots" id="photoDots"></div>
+      </section>
+
+    <!-- ===== STAGE 4: الفيديو ===== -->
+    <section class="stage" data-stage="4">
+      <p class="eyebrow">لحظة خاصة</p>
+      <h2 class="stage-title">فيديو ليكي</h2>
+
+      <div class="video-frame">
+        <video id="myVideo" controls playsinline poster="video/cover.jpg">
+          <source src="video/my-video.mp4" type="video/mp4">
+          المتصفح مش بيدعم تشغيل الفيديو.
+        </video>
+      </div>
+      
+    </section>
+
+    <!-- ===== STAGE 5: الرسالة ===== -->
+    <section class="stage" data-stage="5">
+      <p class="eyebrow">من قلبي</p>
+      <div class="message-box">
+        <p id="typedMessage" class="typed-message"></p>
+      </div>
+      <div class="msg-actions">
+        <button class="pill-btn ghost" id="replayBtn">إعادة الكتابة</button>
+        <button class="pill-btn" id="fullBtn">عرض الرسالة كاملة</button>
+      </div>
+
+      <div class="wish-box">
+        <label for="wishInput" class="wish-label">اكتبي أمنيتك هنا</label>
+        <div class="wish-row">
+          <input type="text" id="wishInput" placeholder="اكتبي أمنيتك...">
+          <button id="wishSend" class="send-btn" aria-label="إرسال">➤</button>
+        </div>
+        <p id="wishEcho" class="wish-echo"></p>
+      </div>
+    </section>
+
+    <!-- ===== STAGE 6: السؤال الأخير ===== -->
+    <section class="stage" data-stage="6">
+      <div class="gift-emoji">🤗</div>
+      <h2 class="stage-title">قوليلي رأيك في الهدية؟</h2>
+      <p class="stage-text small">كل ده اتعمل بحب عشانك يا سلمى</p>
+
+      <div class="reaction-buttons">
+        <button class="pill-btn ghost" id="dislikeBtn">معجبتنيش 😅</button>
+        <button class="pill-btn" id="likeBtn">حلوة أوي بجد 🥹</button>
+      </div>
+      <p id="reactionResult" class="reaction-result"></p>
+    </section>
+
+  </div>
+
+  <nav class="stage-nav">
+    <button class="nav-btn" id="prevBtn">‹ السابق</button>
+    <button class="nav-btn primary" id="nextBtn">التالي ›</button>
+  </nav>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
